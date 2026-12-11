@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lộ trình tiếng Trung A1–C2 / HSK 1–9 & SRS</title>
+  <title>Lộ trình tiếng Trung HSK 1–9 & SRS</title>
   <style>
     :root {
       --bg: #f6f7fb;
@@ -30,7 +30,7 @@
     }
 
     .container {
-      max-width: 1040px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 20px 16px 48px;
     }
@@ -156,7 +156,7 @@
 
     .stage-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
       gap: 14px;
     }
 
@@ -204,7 +204,6 @@
       font-size: 0.84rem;
     }
 
-    /* Flashcard SRS */
     .srs-filters {
       display: flex;
       flex-wrap: wrap;
@@ -305,13 +304,13 @@
 <body>
   <div class="container">
     <header>
-      <h1>Lộ trình tiếng Trung A1–C2 / HSK 1–9</h1>
-      <p>Bản 1 (HTML + localStorage): Theo dõi tiến độ chặng học & ôn từ vựng lặp lại ngắt quãng (SRS)</p>
+      <h1>Lộ trình tiếng Trung HSK 1–9</h1>
+      <p>Bản 1 (HTML + localStorage): Theo dõi tiến độ từng cấp HSK 1–9 & ôn từ vựng lặp lại ngắt quãng (SRS)</p>
     </header>
 
     <div class="top-bar">
       <div class="tabs">
-        <button class="tab-btn active" data-tab="roadmap">Lộ trình & Tiến độ</button>
+        <button class="tab-btn active" data-tab="roadmap">Lộ trình HSK 1–9 & Tiến độ</button>
         <button class="tab-btn" data-tab="srs">Thẻ từ vựng SRS</button>
       </div>
       <div class="tools">
@@ -320,11 +319,10 @@
       </div>
     </div>
 
-    <!-- Thanh tiến độ chung -->
     <div class="card">
       <div class="progress-summary">
         <div class="stat-box">
-          <div class="stat-label">Tiến độ bài học toàn lộ trình</div>
+          <div class="stat-label">Tiến độ bài học HSK 1–9</div>
           <div class="stat-value" id="overallPercent">0%</div>
           <div class="progress-track"><div class="progress-fill" id="overallBar"></div></div>
         </div>
@@ -339,12 +337,10 @@
       </div>
     </div>
 
-    <!-- Tab 1: Lộ trình A1-C2 / HSK 1-9 -->
     <section id="tab-roadmap">
       <div class="stage-grid" id="stageGrid"></div>
     </section>
 
-    <!-- Tab 2: SRS -->
     <section id="tab-srs" class="hidden">
       <div class="card">
         <div class="srs-filters">
@@ -356,15 +352,18 @@
             </select>
           </label>
           <label>
-            Chặng:
+            Cấp độ:
             <select id="filterStage">
-              <option value="ALL">Tất cả (A1–C2)</option>
-              <option value="A1">A1 (HSK 1–2)</option>
-              <option value="A2">A2 (HSK 2–3)</option>
-              <option value="B1">B1 (HSK 3–4)</option>
-              <option value="B2">B2 (HSK 5–6)</option>
-              <option value="C1">C1 (HSK 7)</option>
-              <option value="C2">C2 (HSK 8–9)</option>
+              <option value="ALL">Tất cả (HSK 1–9)</option>
+              <option value="HSK1">HSK 1</option>
+              <option value="HSK2">HSK 2</option>
+              <option value="HSK3">HSK 3</option>
+              <option value="HSK4">HSK 4</option>
+              <option value="HSK5">HSK 5</option>
+              <option value="HSK6">HSK 6</option>
+              <option value="HSK7">HSK 7</option>
+              <option value="HSK8">HSK 8</option>
+              <option value="HSK9">HSK 9</option>
             </select>
           </label>
           <button class="btn" id="btnSpeak">Nghe phát âm</button>
@@ -380,12 +379,15 @@
           <input type="text" id="newPinyin" placeholder="Pinyin (vd: xuéxí)" required />
           <input type="text" id="newMeaning" placeholder="Nghĩa tiếng Việt (vd: học tập)" required />
           <select id="newStage">
-            <option value="A1">A1 (HSK 1–2)</option>
-            <option value="A2">A2 (HSK 2–3)</option>
-            <option value="B1">B1 (HSK 3–4)</option>
-            <option value="B2">B2 (HSK 5–6)</option>
-            <option value="C1">C1 (HSK 7)</option>
-            <option value="C2">C2 (HSK 8–9)</option>
+            <option value="HSK1">HSK 1</option>
+            <option value="HSK2">HSK 2</option>
+            <option value="HSK3">HSK 3</option>
+            <option value="HSK4">HSK 4</option>
+            <option value="HSK5">HSK 5</option>
+            <option value="HSK6">HSK 6</option>
+            <option value="HSK7">HSK 7</option>
+            <option value="HSK8">HSK 8</option>
+            <option value="HSK9">HSK 9</option>
           </select>
           <input type="text" id="newExample" placeholder="Ví dụ câu (tùy chọn)" />
           <button type="button" class="btn btn-primary" id="btnAddVocab">Thêm thẻ</button>
@@ -395,50 +397,67 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "cn_hsk_roadmap_srs_v1";
+    const STORAGE_KEY = "cn_hsk_1_9_srs_v1";
     const DAY_MS = 24 * 60 * 60 * 1000;
 
     const INITIAL_STAGES = [
       {
-        id: "A1", name: "Chặng A1", hsk: "HSK 1–2",
-        desc: "Làm quen phát âm, câu chào hỏi cơ bản và sinh hoạt hằng ngày.",
-        lessons: ["A1-L1: Chào hỏi & giới thiệu", "A1-L2: Số đếm, ngày giờ & mua sắm"]
+        id: "HSK1", name: "HSK 1", tag: "Sơ cấp 1",
+        desc: "Pinyin thanh điệu, chào hỏi, số đếm và câu giao tiếp đơn giản hằng ngày.",
+        lessons: ["HSK1-B1: Chào hỏi & giới thiệu tên", "HSK1-B2: Số đếm, ngày tháng & mua sắm"]
       },
       {
-        id: "A2", name: "Chặng A2", hsk: "HSK 2–3",
-        desc: "Diễn đạt nhu cầu quen thuộc, phương hướng, thời tiết và kế hoạch.",
-        lessons: ["A2-L1: Đường đi & phương tiện", "A2-L2: Thời tiết & kế hoạch cuối tuần"]
+        id: "HSK2", name: "HSK 2", tag: "Sơ cấp 2",
+        desc: "Giao tiếp sinh hoạt quen thuộc, đường đi, thời tiết và kế hoạch đơn giản.",
+        lessons: ["HSK2-B1: Đường đi & phương tiện", "HSK2-B2: Thời tiết & sở thích"]
       },
       {
-        id: "B1", name: "Chặng B1", hsk: "HSK 3–4",
-        desc: "Trình bày ý kiến cá nhân, kể chuyện, xử lý tình huống công việc/học tập.",
-        lessons: ["B1-L1: Thảo luận & bày tỏ quan điểm", "B1-L2: Đọc hiểu tình huống đời sống"]
+        id: "HSK3", name: "HSK 3", tag: "Trung cấp thấp",
+        desc: "Trao đổi trực tiếp về học tập, công việc, đời sống và nêu ý kiến cơ bản.",
+        lessons: ["HSK3-B1: Sinh hoạt & trải nghiệm", "HSK3-B2: Giải quyết tình huống đời sống"]
       },
       {
-        id: "B2", name: "Chặng B2", hsk: "HSK 5–6",
-        desc: "Hiểu văn bản dài, báo chí, tranh luận trôi chảy với vốn từ phong phú.",
-        lessons: ["B2-L1: Đọc báo & phân tích chủ đề", "B2-L2: Tranh luận & sắc thái biểu đạt"]
+        id: "HSK4", name: "HSK 4", tag: "Trung cấp",
+        desc: "Thảo luận đa dạng chủ đề, hiểu ý chính bài viết và diễn đạt mạch lạc hơn.",
+        lessons: ["HSK4-B1: Quan điểm & tranh luận cơ bản", "HSK4-B2: Xã hội, công việc & văn hóa"]
       },
       {
-        id: "C1", name: "Chặng C1", hsk: "HSK 7",
-        desc: "Sử dụng ngôn ngữ linh hoạt, sắc thái tinh tế trong học thuật và chuyên môn.",
-        lessons: ["C1-L1: Văn phong học thuật & diễn đạt", "C1-L2: Nghe hiểu chuyên sâu"]
+        id: "HSK5", name: "HSK 5", tag: "Trung cấp cao",
+        desc: "Đọc báo/tạp chí, xem phim/chương trình tiếng Trung và trình bày quan điểm rõ ràng.",
+        lessons: ["HSK5-B1: Đọc hiểu văn bản dài", "HSK5-B2: Diễn đạt sắc thái & liên kết câu"]
       },
       {
-        id: "C2", name: "Chặng C2", hsk: "HSK 8–9",
-        desc: "Thành thạo toàn diện, nắm bắt ẩn ý, thành ngữ và sắc thái văn hóa sâu.",
-        lessons: ["C2-L1: Thành ngữ & văn hóa", "C2-L2: Tổng hợp & diễn đạt cao cấp"]
+        id: "HSK6", name: "HSK 6", tag: "Cao cấp 1",
+        desc: "Nắm vững từ vựng và cấu trúc phức tạp, đọc hiểu lưu loát và tóm tắt ý sâu.",
+        lessons: ["HSK6-B1: Phân tích luận điểm & văn phong", "HSK6-B2: Tổng hợp từ vựng nâng cao"]
+      },
+      {
+        id: "HSK7", name: "HSK 7", tag: "Cao cấp 2",
+        desc: "Bắt đầu làm quen ngôn ngữ chuyên ngành, học thuật và diễn đạt trang trọng.",
+        lessons: ["HSK7-B1: Ngôn ngữ hội nghị & học thuật", "HSK7-B2: Nghe hiểu chuyên đề"]
+      },
+      {
+        id: "HSK8", name: "HSK 8", tag: "Cao cấp 3",
+        desc: "Xử lý văn bản chuyên sâu, sắc thái tinh tế, ẩn ý và thành ngữ thông dụng.",
+        lessons: ["HSK8-B1: Thành ngữ & điển tích", "HSK8-B2: Đọc hiểu & phản biện chuyên sâu"]
+      },
+      {
+        id: "HSK9", name: "HSK 9", tag: "Thành thạo toàn diện",
+        desc: "Trình độ cao nhất: làm chủ sắc thái văn hóa, ngôn ngữ chuyên ngành và dịch thuật.",
+        lessons: ["HSK9-B1: Văn hóa, nghệ thuật & triết lý ngôn ngữ", "HSK9-B2: Tổng hợp & diễn đạt bậc cao"]
       }
     ];
 
     const INITIAL_CARDS = [
-      { id: 1, stage: "A1", hanzi: "你好", pinyin: "nǐ hǎo", meaning: "xin chào", example: "你好！我叫林。(Xin chào! Tôi tên là Lâm.)", interval: 0, reps: 0, due: Date.now() },
-      { id: 2, stage: "A1", hanzi: "谢谢", pinyin: "xièxie", meaning: "cảm ơn", example: "非常感谢你的帮助。(Rất cảm ơn sự giúp đỡ của bạn.)", interval: 0, reps: 0, due: Date.now() },
-      { id: 3, stage: "A2", hanzi: "准备", pinyin: "zhǔnbèi", meaning: "chuẩn bị", example: "我们准备出发了。(Chúng ta chuẩn bị xuất phát rồi.)", interval: 0, reps: 0, due: Date.now() },
-      { id: 4, stage: "B1", hanzi: "虽然……但是……", pinyin: "suīrán... dànshì...", meaning: "tuy... nhưng...", example: "虽然下雨了，但是他还是来了。(Tuy trời mưa nhưng anh ấy vẫn đến.)", interval: 0, reps: 0, due: Date.now() },
-      { id: 5, stage: "B2", hanzi: "普遍", pinyin: "pǔbiàn", meaning: "phổ biến, rộng rãi", example: "这种现象现在很普遍。(Hiện tượng này hiện nay rất phổ biến.)", interval: 0, reps: 0, due: Date.now() },
-      { id: 6, stage: "C1", hanzi: "兼顾", pinyin: "jiāngù", meaning: "kiêm nhiệm, chăm lo cả hai mặt", example: "政策需要兼顾效率与公平。(Chính sách cần cân bằng cả hiệu quả và công bằng.)", interval: 0, reps: 0, due: Date.now() },
-      { id: 7, stage: "C2", hanzi: "潜移默化", pinyin: "qiányí-mòhuà", meaning: "tiềm di mặc hóa (ảnh hưởng ngầm thấm dần)", example: "环境对人的影响是潜移默化的。(Ảnh hưởng của môi trường tới con người là thấm dần.)", interval: 0, reps: 0, due: Date.now() }
+      { id: 1, stage: "HSK1", hanzi: "你好", pinyin: "nǐ hǎo", meaning: "xin chào", example: "你好！我叫林。(Xin chào! Tôi tên là Lâm.)", interval: 0, reps: 0, due: Date.now() },
+      { id: 2, stage: "HSK2", hanzi: "准备", pinyin: "zhǔnbèi", meaning: "chuẩn bị", example: "我们准备出发了。(Chúng ta chuẩn bị xuất phát rồi.)", interval: 0, reps: 0, due: Date.now() },
+      { id: 3, stage: "HSK3", hanzi: "虽然……但是……", pinyin: "suīrán... dànshì...", meaning: "tuy... nhưng...", example: "虽然下雨了，但是他还是来了。(Tuy trời mưa nhưng anh ấy vẫn đến.)", interval: 0, reps: 0, due: Date.now() },
+      { id: 4, stage: "HSK4", hanzi: "交流", pinyin: "jiāoliú", meaning: "giao lưu, trao đổi", example: "多交流有助于互相理解。(Giao lưu nhiều giúp hiểu nhau hơn.)", interval: 0, reps: 0, due: Date.now() },
+      { id: 5, stage: "HSK5", hanzi: "普遍", pinyin: "pǔbiàn", meaning: "phổ biến, rộng rãi", example: "这种现象现在很普遍。(Hiện tượng này hiện nay rất phổ biến.)", interval: 0, reps: 0, due: Date.now() },
+      { id: 6, stage: "HSK6", hanzi: "细致", pinyin: "xìzhì", meaning: "tỉ mỉ, chi tiết", example: "他做事非常细致。(Anh ấy làm việc rất tỉ mỉ.)", interval: 0, reps: 0, due: Date.now() },
+      { id: 7, stage: "HSK7", hanzi: "兼顾", pinyin: "jiāngù", meaning: "kiêm nhiệm, chăm lo cả hai mặt", example: "政策需要兼顾效率与公平。(Chính sách cần cân bằng cả hiệu quả và công bằng.)", interval: 0, reps: 0, due: Date.now() },
+      { id: 8, stage: "HSK8", hanzi: "循序渐进", pinyin: "xúnxù-jiànjìn", meaning: "tuần tự tiến bộ, từng bước một", example: "学外语要循序渐进。(Học ngoại ngữ cần từng bước một.)", interval: 0, reps: 0, due: Date.now() },
+      { id: 9, stage: "HSK9", hanzi: "潜移默化", pinyin: "qiányí-mòhuà", meaning: "tiềm di mặc hóa (ảnh hưởng ngầm thấm dần)", example: "环境对人的影响是潜移默化的。(Ảnh hưởng của môi trường tới con người là thấm dần.)", interval: 0, reps: 0, due: Date.now() }
     ];
 
     function loadState() {
@@ -489,7 +508,7 @@
         card.innerHTML = `
           <div class="stage-header">
             <strong>${stage.name}</strong>
-            <span class="badge">${stage.hsk}</span>
+            <span class="badge">${stage.tag}</span>
           </div>
           <div style="font-size:0.88rem;color:var(--muted);">${stage.desc}</div>
           <div class="progress-track"><div class="progress-fill" style="width:${stagePct}%"></div></div>
@@ -673,7 +692,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "chinese-roadmap-backup.json";
+      a.download = "hsk-1-9-roadmap-backup.json";
       a.click();
       URL.revokeObjectURL(url);
     });
