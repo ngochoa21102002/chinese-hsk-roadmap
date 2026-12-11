@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lộ trình tiếng Trung A1–C2 / HSK 1–9 & SRS</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #18202c;
+      --muted: #5d6a7e;
+      --primary: #d92b2b;
+      --primary-soft: #fff0f0;
+      --accent: #1f6feb;
+      --success: #1a7f37;
+      --warning: #b54708;
+      --border: #e3e8f0;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #9e1919 0%, #d92b2b 60%, #e85d2a 100%);
+      color: #fff;
+      padding: 22px;
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.95rem;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .tools {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button.btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    button.btn:hover { background: #f0f3f8; }
+    button.btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    button.btn-danger {
+      color: #b42318;
+      border-color: #fecdca;
+      background: #fffbfa;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .progress-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: #f9fbfe;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-label { font-size: 0.82rem; color: var(--muted); }
+    .stat-value { font-size: 1.35rem; font-weight: 700; margin-top: 2px; }
+
+    .progress-track {
+      height: 10px;
+      background: #e6ebf2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--success);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .stage-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fff;
+    }
+
+    .stage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .lesson-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: #f8fafc;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+
+    .lesson-item select {
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.84rem;
+    }
+
+    /* Flashcard SRS */
+    .srs-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .srs-filters select {
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .flashcard {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 20px;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #fafcff 100%);
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hanzi {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin: 4px 0;
+    }
+
+    .pinyin {
+      font-size: 1.2rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .meaning-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      width: 100%;
+      max-width: 540px;
+    }
+
+    .meaning {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--success);
+    }
+
+    .example {
+      margin-top: 8px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .srs-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .srs-actions button {
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .q-again { background: #fef3f2; color: #b42318; }
+    .q-hard  { background: #fffaeb; color: #b54708; }
+    .q-good  { background: #ecfdf3; color: #067647; }
+    .q-easy  { background: #eff8ff; color: #175cd3; }
+
+    .add-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .add-form input, .add-form select {
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Lộ trình tiếng Trung A1–C2 / HSK 1–9</h1>
+      <p>Bản 1 (HTML + localStorage): Theo dõi tiến độ chặng học & ôn từ vựng lặp lại ngắt quãng (SRS)</p>
+    </header>
+
+    <div class="top-bar">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="roadmap">Lộ trình & Tiến độ</button>
+        <button class="tab-btn" data-tab="srs">Thẻ từ vựng SRS</button>
+      </div>
+      <div class="tools">
+        <button class="btn" id="btnExport">Xuất JSON</button>
+        <button class="btn btn-danger" id="btnReset">Đặt lại dữ liệu</button>
+      </div>
+    </div>
+
+    <!-- Thanh tiến độ chung -->
+    <div class="card">
+      <div class="progress-summary">
+        <div class="stat-box">
+          <div class="stat-label">Tiến độ bài học toàn lộ trình</div>
+          <div class="stat-value" id="overallPercent">0%</div>
+          <div class="progress-track"><div class="progress-fill" id="overallBar"></div></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Bài học đã hoàn thành</div>
+          <div class="stat-value" id="completedLessonsCount">0 / 0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Từ vựng đến hạn ôn hôm nay</div>
+          <div class="stat-value" id="dueCardsCount">0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 1: Lộ trình A1-C2 / HSK 1-9 -->
+    <section id="tab-roadmap">
+      <div class="stage-grid" id="stageGrid"></div>
+    </section>
+
+    <!-- Tab 2: SRS -->
+    <section id="tab-srs" class="hidden">
+      <div class="card">
+        <div class="srs-filters">
+          <label>
+            Chế độ lọc:
+            <select id="filterMode">
+              <option value="due">Đến hạn ôn hôm nay</option>
+              <option value="all">Tất cả từ vựng</option>
+            </select>
+          </label>
+          <label>
+            Chặng:
+            <select id="filterStage">
+              <option value="ALL">Tất cả (A1–C2)</option>
+              <option value="A1">A1 (HSK 1–2)</option>
+              <option value="A2">A2 (HSK 2–3)</option>
+              <option value="B1">B1 (HSK 3–4)</option>
+              <option value="B2">B2 (HSK 5–6)</option>
+              <option value="C1">C1 (HSK 7)</option>
+              <option value="C2">C2 (HSK 8–9)</option>
+            </select>
+          </label>
+          <button class="btn" id="btnSpeak">Nghe phát âm</button>
+        </div>
+
+        <div id="flashcardArea"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 6px;">Thêm từ vựng mới vào bộ SRS</h3>
+        <div class="add-form" id="addVocabForm">
+          <input type="text" id="newHanzi" placeholder="Chữ Hán (vd: 学习)" required />
+          <input type="text" id="newPinyin" placeholder="Pinyin (vd: xuéxí)" required />
+          <input type="text" id="newMeaning" placeholder="Nghĩa tiếng Việt (vd: học tập)" required />
+          <select id="newStage">
+            <option value="A1">A1 (HSK 1–2)</option>
+            <option value="A2">A2 (HSK 2–3)</option>
+            <option value="B1">B1 (HSK 3–4)</option>
+            <option value="B2">B2 (HSK 5–6)</option>
+            <option value="C1">C1 (HSK 7)</option>
+            <option value="C2">C2 (HSK 8–9)</option>
+          </select>
+          <input type="text" id="newExample" placeholder="Ví dụ câu (tùy chọn)" />
+          <button type="button" class="btn btn-primary" id="btnAddVocab">Thêm thẻ</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "cn_hsk_roadmap_srs_v1";
+    const DAY_MS = 24 * 60 * 60 * 1000;
+
+    const INITIAL_STAGES = [
+      {
+        id: "A1", name: "Chặng A1", hsk: "HSK 1–2",
+        desc: "Làm quen phát âm, câu chào hỏi cơ bản và sinh hoạt hằng ngày.",
+        lessons: ["A1-L1: Chào hỏi & giới thiệu", "A1-L2: Số đếm, ngày giờ & mua sắm"]
+      },
+      {
+        id: "A2", name: "Chặng A2", hsk: "HSK 2–3",
+        desc: "Diễn đạt nhu cầu quen thuộc, phương hướng, thời tiết và kế hoạch.",
+        lessons: ["A2-L1: Đường đi & phương tiện", "A2-L2: Thời tiết & kế hoạch cuối tuần"]
+      },
+      {
+        id: "B1", name: "Chặng B1", hsk: "HSK 3–4",
+        desc: "Trình bày ý kiến cá nhân, kể chuyện, xử lý tình huống công việc/học tập.",
+        lessons: ["B1-L1: Thảo luận & bày tỏ quan điểm", "B1-L2: Đọc hiểu tình huống đời sống"]
+      },
+      {
+        id: "B2", name: "Chặng B2", hsk: "HSK 5–6",
+        desc: "Hiểu văn bản dài, báo chí, tranh luận trôi chảy với vốn từ phong phú.",
+        lessons: ["B2-L1: Đọc báo & phân tích chủ đề", "B2-L2: Tranh luận & sắc thái biểu đạt"]
+      },
+      {
+        id: "C1", name: "Chặng C1", hsk: "HSK 7",
+        desc: "Sử dụng ngôn ngữ linh hoạt, sắc thái tinh tế trong học thuật và chuyên môn.",
+        lessons: ["C1-L1: Văn phong học thuật & diễn đạt", "C1-L2: Nghe hiểu chuyên sâu"]
+      },
+      {
+        id: "C2", name: "Chặng C2", hsk: "HSK 8–9",
+        desc: "Thành thạo toàn diện, nắm bắt ẩn ý, thành ngữ và sắc thái văn hóa sâu.",
+        lessons: ["C2-L1: Thành ngữ & văn hóa", "C2-L2: Tổng hợp & diễn đạt cao cấp"]
+      }
+    ];
+
+    const INITIAL_CARDS = [
+      { id: 1, stage: "A1", hanzi: "你好", pinyin: "nǐ hǎo", meaning: "xin chào", example: "你好！我叫林。(Xin chào! Tôi tên là Lâm.)", interval: 0, reps: 0, due: Date.now() },
+      { id: 2, stage: "A1", hanzi: "谢谢", pinyin: "xièxie", meaning: "cảm ơn", example: "非常感谢你的帮助。(Rất cảm ơn sự giúp đỡ của bạn.)", interval: 0, reps: 0, due: Date.now() },
+      { id: 3, stage: "A2", hanzi: "准备", pinyin: "zhǔnbèi", meaning: "chuẩn bị", example: "我们准备出发了。(Chúng ta chuẩn bị xuất phát rồi.)", interval: 0, reps: 0, due: Date.now() },
+      { id: 4, stage: "B1", hanzi: "虽然……但是……", pinyin: "suīrán... dànshì...", meaning: "tuy... nhưng...", example: "虽然下雨了，但是他还是来了。(Tuy trời mưa nhưng anh ấy vẫn đến.)", interval: 0, reps: 0, due: Date.now() },
+      { id: 5, stage: "B2", hanzi: "普遍", pinyin: "pǔbiàn", meaning: "phổ biến, rộng rãi", example: "这种现象现在很普遍。(Hiện tượng này hiện nay rất phổ biến.)", interval: 0, reps: 0, due: Date.now() },
+      { id: 6, stage: "C1", hanzi: "兼顾", pinyin: "jiāngù", meaning: "kiêm nhiệm, chăm lo cả hai mặt", example: "政策需要兼顾效率与公平。(Chính sách cần cân bằng cả hiệu quả và công bằng.)", interval: 0, reps: 0, due: Date.now() },
+      { id: 7, stage: "C2", hanzi: "潜移默化", pinyin: "qiányí-mòhuà", meaning: "tiềm di mặc hóa (ảnh hưởng ngầm thấm dần)", example: "环境对人的影响是潜移默化的。(Ảnh hưởng của môi trường tới con người là thấm dần.)", interval: 0, reps: 0, due: Date.now() }
+    ];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { lessons: {}, cards: INITIAL_CARDS };
+        const parsed = JSON.parse(raw);
+        return {
+          lessons: parsed.lessons || {},
+          cards: Array.isArray(parsed.cards) && parsed.cards.length ? parsed.cards : INITIAL_CARDS
+        };
+      } catch {
+        return { lessons: {}, cards: INITIAL_CARDS };
+      }
+    }
+
+    let state = loadState();
+    let showAnswer = false;
+    let currentCardId = null;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function renderProgress() {
+      const allLessons = INITIAL_STAGES.flatMap(s => s.lessons);
+      const doneCount = allLessons.filter(l => state.lessons[l] === "completed").length;
+      const pct = allLessons.length ? Math.round((doneCount / allLessons.length) * 100) : 0;
+      const dueCount = state.cards.filter(c => c.due <= Date.now()).length;
+
+      document.getElementById("overallPercent").textContent = pct + "%";
+      document.getElementById("overallBar").style.width = pct + "%";
+      document.getElementById("completedLessonsCount").textContent = `${doneCount} / ${allLessons.length}`;
+      document.getElementById("dueCardsCount").textContent = dueCount;
+    }
+
+    function renderRoadmap() {
+      const grid = document.getElementById("stageGrid");
+      grid.innerHTML = "";
+
+      INITIAL_STAGES.forEach(stage => {
+        const doneInStage = stage.lessons.filter(l => state.lessons[l] === "completed").length;
+        const stagePct = Math.round((doneInStage / stage.lessons.length) * 100);
+
+        const card = document.createElement("div");
+        card.className = "stage-card";
+        card.innerHTML = `
+          <div class="stage-header">
+            <strong>${stage.name}</strong>
+            <span class="badge">${stage.hsk}</span>
+          </div>
+          <div style="font-size:0.88rem;color:var(--muted);">${stage.desc}</div>
+          <div class="progress-track"><div class="progress-fill" style="width:${stagePct}%"></div></div>
+          <div style="font-size:0.8rem;color:var(--muted);margin-top:4px;">Hoàn thành: ${doneInStage}/${stage.lessons.length} (${stagePct}%)</div>
+        `;
+
+        stage.lessons.forEach(lesson => {
+          const status = state.lessons[lesson] || "not_started";
+          const row = document.createElement("div");
+          row.className = "lesson-item";
+          row.innerHTML = `<span>${lesson}</span>`;
+
+          const select = document.createElement("select");
+          select.innerHTML = `
+            <option value="not_started" ${status === "not_started" ? "selected" : ""}>Chưa học</option>
+            <option value="in_progress" ${status === "in_progress" ? "selected" : ""}>Đang học</option>
+            <option value="completed" ${status === "completed" ? "selected" : ""}>Hoàn thành</option>
+          `;
+          select.addEventListener("change", () => {
+            state.lessons[lesson] = select.value;
+            saveState();
+          });
+
+          row.appendChild(select);
+          card.appendChild(row);
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    function getFilteredCards() {
+      const mode = document.getElementById("filterMode").value;
+      const stage = document.getElementById("filterStage").value;
+      const now = Date.now();
+
+      return state.cards.filter(c => {
+        const stageOk = stage === "ALL" || c.stage === stage;
+        const modeOk = mode === "all" || c.due <= now;
+        return stageOk && modeOk;
+      });
+    }
+
+    function renderSRS() {
+      const area = document.getElementById("flashcardArea");
+      const list = getFilteredCards();
+
+      if (!list.length) {
+        currentCardId = null;
+        area.innerHTML = `<div class="flashcard"><strong>Không có thẻ nào phù hợp bộ lọc hiện tại.</strong><p style="color:var(--muted);margin:6px 0 0;">Thử đổi sang "Tất cả từ vựng" hoặc thêm thẻ mới bên dưới.</p></div>`;
+        return;
+      }
+
+      let card = list.find(c => c.id === currentCardId);
+      if (!card) {
+        card = list[0];
+        currentCardId = card.id;
+        showAnswer = false;
+      }
+
+      area.innerHTML = `
+        <div class="flashcard">
+          <span class="badge">${card.stage}</span>
+          <div class="hanzi">${card.hanzi}</div>
+          <div class="pinyin">${card.pinyin}</div>
+          ${showAnswer ? `
+            <div class="meaning-box">
+              <div class="meaning">${card.meaning}</div>
+              ${card.example ? `<div class="example">${card.example}</div>` : ""}
+            </div>
+          ` : `
+            <button class="btn btn-primary" style="margin-top:16px;" id="btnReveal">Hiện đáp án</button>
+          `}
+        </div>
+        ${showAnswer ? `
+          <div class="srs-actions">
+            <button class="q-again" data-q="again">Quên (Ngay)</button>
+            <button class="q-hard" data-q="hard">Khó (12h)</button>
+            <button class="q-good" data-q="good">Tốt (1 ngày)</button>
+            <button class="q-easy" data-q="easy">Dễ (3 ngày)</button>
+          </div>
+        ` : ""}
+      `;
+
+      const revealBtn = document.getElementById("btnReveal");
+      if (revealBtn) {
+        revealBtn.addEventListener("click", () => {
+          showAnswer = true;
+          renderSRS();
+        });
+      }
+
+      area.querySelectorAll("[data-q]").forEach(btn => {
+        btn.addEventListener("click", () => reviewCard(card.id, btn.dataset.q));
+      });
+    }
+
+    function reviewCard(id, quality) {
+      const idx = state.cards.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      const card = state.cards[idx];
+      const now = Date.now();
+
+      if (quality === "again") {
+        card.reps = 0;
+        card.interval = 0;
+        card.due = now;
+      } else if (quality === "hard") {
+        card.reps += 1;
+        card.interval = 0.5;
+        card.due = now + 0.5 * DAY_MS;
+      } else if (quality === "good") {
+        card.reps += 1;
+        card.interval = card.interval ? Math.round(card.interval * 2) : 1;
+        card.due = now + card.interval * DAY_MS;
+      } else if (quality === "easy") {
+        card.reps += 1;
+        card.interval = card.interval ? Math.round(card.interval * 2.5) : 3;
+        card.due = now + card.interval * DAY_MS;
+      }
+
+      showAnswer = false;
+      currentCardId = null;
+      saveState();
+    }
+
+    function speakCurrent() {
+      const card = state.cards.find(c => c.id === currentCardId);
+      if (!card || !("speechSynthesis" in window)) return;
+      const utter = new SpeechSynthesisUtterance(card.hanzi);
+      utter.lang = "zh-CN";
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utter);
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        document.getElementById("tab-roadmap").classList.toggle("hidden", tab !== "roadmap");
+        document.getElementById("tab-srs").classList.toggle("hidden", tab !== "srs");
+      });
+    });
+
+    document.getElementById("filterMode").addEventListener("change", () => { currentCardId = null; renderSRS(); });
+    document.getElementById("filterStage").addEventListener("change", () => { currentCardId = null; renderSRS(); });
+    document.getElementById("btnSpeak").addEventListener("click", speakCurrent);
+
+    document.getElementById("btnAddVocab").addEventListener("click", () => {
+      const hanzi = document.getElementById("newHanzi").value.trim();
+      const pinyin = document.getElementById("newPinyin").value.trim();
+      const meaning = document.getElementById("newMeaning").value.trim();
+      const stage = document.getElementById("newStage").value;
+      const example = document.getElementById("newExample").value.trim();
+      if (!hanzi || !pinyin || !meaning) return;
+
+      state.cards.unshift({
+        id: Date.now(),
+        stage,
+        hanzi,
+        pinyin,
+        meaning,
+        example,
+        interval: 0,
+        reps: 0,
+        due: Date.now()
+      });
+
+      document.getElementById("newHanzi").value = "";
+      document.getElementById("newPinyin").value = "";
+      document.getElementById("newMeaning").value = "";
+      document.getElementById("newExample").value = "";
+      showAnswer = false;
+      currentCardId = null;
+      saveState();
+    });
+
+    document.getElementById("btnExport").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "chinese-roadmap-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if (!confirm("Đặt lại toàn bộ tiến độ và thẻ SRS về mặc định?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = loadState();
+      showAnswer = false;
+      currentCardId = null;
+      renderAll();
+    });
+
+    function renderAll() {
+      renderProgress();
+      renderRoadmap();
+      renderSRS();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
